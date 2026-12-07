@@ -15,10 +15,9 @@ class Leitura(ABC):
 
     @livro.setter
     def livro(self, valor):
-        if not valor:
-            print("O livro não deve estar vazio")
-        else:
-            self._livro = valor
+        if not isinstance(valor, Livro):
+            raise ValueError("Livro inválido")
+        self._livro = valor
 
     @property
     def status(self):
@@ -26,10 +25,9 @@ class Leitura(ABC):
 
     @status.setter
     def status(self, valor):
-        if valor.strip() == "":
-            print("O status não deve estar vazio")
-        else:
-            self._status = valor
+        if valor not in ["Em andamento", "Concluída"]:
+            raise ValueError("Status inválido")
+        self._status = valor
 
     @property
     def data_inicio(self):
@@ -37,20 +35,23 @@ class Leitura(ABC):
 
     @data_inicio.setter
     def data_inicio(self, valor):
-        if not valor:
-            print("A data de início não deve estar vazio")
-        else:
-            self._data_inicio = valor
-    
+        if not isinstance(valor, date):
+            raise ValueError("Data de início inválida")
+        self._data_inicio = valor
+
     @property
     def data_conclusao(self):
         return self._data_conclusao
 
-    def atualizar_status(self, status):
-        self.status =  status
+    @data_conclusao.setter
+    def data_conclusao(self, valor):
+        if valor is not None and not isinstance(valor, date):
+            raise ValueError("Data de conclusão inválida")
+        self._data_conclusao = valor
 
+    def atualizar_status(self, status):
+        self.status = status
         if status == "Em andamento":
-            self.data_inicio = date.today()
             self.data_conclusao = None
 
         elif status == "Concluída":
@@ -58,14 +59,14 @@ class Leitura(ABC):
 
     def iniciar_leitura(self):
         self.atualizar_status("Em andamento")
-    
+
     def concluir_leitura(self):
         self.atualizar_status("Concluída")
 
     @abstractmethod
-    def atualizar_progresso(self):
+    def atualizar_progresso(self, valor):
         pass
-    
+
     @abstractmethod
     def calcular_progresso(self):
         pass
@@ -81,19 +82,18 @@ class LeituraFisica(Leitura):
 
     @pagina_atual.setter
     def pagina_atual(self, valor):
-        if 0 < valor < self.livro.total_paginas:
-            self._pagina_atual = valor
-        print("O valor informado de páginas é inválido")
+        if not isinstance(valor, int) or not 0 <= valor <= self.livro.total_paginas:
+            raise ValueError("O valor informado de páginas é inválido")
+        self._pagina_atual = valor
 
     def atualizar_progresso(self, pagina):
-        if 0 < pagina <= self.livro.total_paginas:
-            self.pagina_atual = pagina
-            if pagina ==  self.livro.total_paginas:
-                self.concluir_leitura()
+        self.pagina_atual = pagina
+        if pagina == self.livro.total_paginas:
+            self.concluir_leitura()
 
     def calcular_progresso(self):
         if self.livro.total_paginas > 0:
-            return (self.pagina_atual/self.livro.total_paginas)*100
+            return (self.pagina_atual / self.livro.total_paginas) * 100
         return 0
 
 class LeituraDigital(Leitura):
@@ -107,21 +107,19 @@ class LeituraDigital(Leitura):
 
     @porcentagem.setter
     def porcentagem(self, valor):
-        if 0 <= valor <= 100:
-            self._porcentagem = valor 
-        else:
-            print("O valor informado da porcentagem é inválido")
+        if not isinstance(valor, (int, float)) or not 0 <= valor <= 100:
+            raise ValueError("O valor informado da porcentagem é inválido")
+        self._porcentagem = valor
 
     def atualizar_progresso(self, porcentagem):
-        if 0 <= porcentagem <= 100:
-            self.porcentagem = porcentagem
-            if porcentagem == 100:
-                self.concluir_leitura()
+        self.porcentagem = porcentagem
+        if porcentagem == 100:
+            self.concluir_leitura()
 
     def calcular_progresso(self):
         return self.porcentagem
 
     def calcular_pagina_atual(self):
         if self.livro.total_paginas > 0:
-            return int((self.porcentagem/100) * self.livro.total_paginas)
+            return int((self.porcentagem / 100) * self.livro.total_paginas)
         return 0
