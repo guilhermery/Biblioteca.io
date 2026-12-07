@@ -1,6 +1,9 @@
-class Livro:
+from avaliavel_mixin import AvaliavelMixin
+
+class Livro(AvaliavelMixin):
     id = 0
     def __init__(self, titulo: str, autor: str, genero: str, total_paginas: int):
+        super().__init__()
         Livro.id += 1
         self._id = Livro.id
         self.titulo = titulo
@@ -53,4 +56,4 @@ class Livro:
         self._total_paginas = valor
 
     def quantidade_avaliacoes(self):
-        pass
+        return len(self._avaliacoes)
