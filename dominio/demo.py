@@ -1,55 +1,34 @@
-from MetaLeitura import MetaLeitura
-from Resenha import Resenha
-from AvaliavelMixin import AvaliavelMixin
-from Anotacao import Anotacao
+from dominio.autenticacao import Autenticacao
 
-#Meta de leitura
-meta = MetaLeitura(3, 2026)
+# Etapa 1 - Criar objeto de autenticação
+auth = Autenticacao()
 
-meta.atualizar_progresso()
-meta.atualizar_progresso()
+# Etapa 2 - Cadastrar usuário
+ana = auth.cadastrar("Ana", "ana@email.com", "1234")
 
-print("==> Meta de leitura <==")
-print(f"Progresso: {meta.calcular_progresso():.2f}%")
-print(f"Meta alcançada: {meta.verificar_meta()}")
+print(ana.nome, ana.email)
 
+# Etapa 3 - Testar cadastro com e-mail repetido
+print(auth.cadastrar("Outra", "ana@email.com", "abcd"))
 
-#resenhas
-resenha1 = Resenha(1, "wagner", "Crime e Castigo", 4, "ótimo livro")
-resenha2 = Resenha(2, "wagner", "Os Irmãos Karamazov", 5, "excelente livro")
+# Etapa 4 - Testar login
+print(auth.entrar("ana@email.com", "0000"))
+print(auth.entrar("ana@email.com", "1234"))
 
-print("\n==> resenhas <==")
-print(f"Nota da primeira resenha: {resenha1.nota}")
+print(auth.usuario_logado.nome)
 
-resenha1.editar(5, "livro excelente")
+# Etapa 5 - Testar livros favoritos
+ana.favoritar("Dom Casmurro")
+ana.favoritar("Dom Casmurro")
 
-print(f"nova nota da primeira resenha: {resenha1.nota}")
+print(ana.favoritos)
 
+# Etapa 6 - Remover livro dos favoritos
+ana.desfavoritar("Dom Casmurro")
 
-#avaliações
-avaliacoes = AvaliavelMixin()
+print(ana.favoritos)
 
-avaliacoes.adicionar_avaliacao(resenha1)
-avaliacoes.adicionar_avaliacao(resenha2)
+# Etapa 7 - Fazer logout
+auth.sair()
 
-print("\n==> avaliações <==")
-print(f"Média das avaliações: {avaliacoes.calcular_media_avaliacoes():.2f}")
-
-avaliacoes.remover_avaliacao()
-
-print(f"Média após remover avaliação: {avaliacoes.calcular_media_avaliacoes():.2f}")
-
-
-#Anotações
-anotacao = Anotacao(1, "Crime e Castigo", "Meu personagem favorito é o Razumikhin!", 382)
-
-print("\n-> anotações <-")
-print(f"Anotação criada na página: {anotacao._pagina}")
-
-anotacao.editar("Mudei de ideia. Talvez eu ache a Sófia a melhor personagem.", 382)
-
-print(f"Anotação editada: {anotacao._pagina}")
-
-anotacao.excluir()
-
-print(f"Conteúdo após exclusão: '{anotacao._conteudo}'")
+print(auth.usuario_logado)
