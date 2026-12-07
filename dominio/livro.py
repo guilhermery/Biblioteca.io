@@ -1,4 +1,4 @@
-from avaliavel_mixin import AvaliavelMixin
+from AvaliavelMixin import AvaliavelMixin
 
 class Livro(AvaliavelMixin):
     id = 0
