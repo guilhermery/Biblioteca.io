@@ -18,10 +18,9 @@ class Livro:
 
     @titulo.setter
     def titulo(self, valor):
-        if valor.strip() == "":
-            print("O título não pode estar vazio")
-        else:
-            self._titulo = valor
+        if not isinstance(valor, str) or not valor.strip():
+            raise ValueError("Título inválido")
+        self._titulo = valor.strip()
 
     @property
     def autor(self):
@@ -29,10 +28,9 @@ class Livro:
 
     @autor.setter
     def autor(self, valor):
-        if valor.strip() == "":
-            print("O autor não pode estar vazio")
-        else:
-            self._autor = valor
+        if not isinstance(valor, str) or not valor.strip():
+            raise ValueError("Autor inválido")
+        self._autor = valor.strip()
 
     @property
     def genero(self):
@@ -40,22 +38,19 @@ class Livro:
 
     @genero.setter
     def genero(self, valor):
-        if valor.strip() == "":
-            print("O genero não pode estar vazio")
-        else:
-            self._genero = valor
+        if not isinstance(valor, str) or not valor.strip():
+            raise ValueError("Gênero inválido")
+        self._genero = valor.strip()
 
-    @property 
+    @property
     def total_paginas(self):
         return self._total_paginas
 
     @total_paginas.setter
     def total_paginas(self, valor):
-        if valor <= 0:
-            print("O total de páginas deve ser maior do que 0")
-        else:
-            self._total_paginas = valor
+        if not isinstance(valor, int) or isinstance(valor, bool) or valor <= 0:
+            raise ValueError("O total de páginas deve ser um número inteiro positivo")
+        self._total_paginas = valor
 
     def quantidade_avaliacoes(self):
         pass
-
