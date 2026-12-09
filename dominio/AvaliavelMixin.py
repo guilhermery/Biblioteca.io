@@ -1,18 +1,21 @@
-"""Classe que fornece funcionalidades para adicionar e calcular avaliações dos livros lidos"""
 class AvaliavelMixin:
+    """Fornece métodos para gerenciar avaliações de um livro."""
     def __init__(self):
-        self._avaliacoes = [] #inicializa uma lista vazia dessas avaliações
+        """Inicializa a lista de avaliações."""
+        self._avaliacoes = []
 
     def adicionar_avaliacao(self, resenha):
-        self._avaliacoes.append(resenha) #serve pra adicionar uma resenha do usuário sobre um livro
+        """Adiciona uma resenha à lista de avaliações."""
+        if resenha not in self._avaliacoes:
+            self._avaliacoes.append(resenha)
 
-    """remove a última avaliação da lista, caso ela exista"""
-    def remover_avaliacao(self):
-        if self._avaliacoes:
-            self._avaliacoes.pop()
+    def remover_avaliacao(self, resenha):
+        """Remove uma resenha da lista, caso exista."""
+        if resenha in self._avaliacoes:
+            self._avaliacoes.remove(resenha)
 
-    """método que calcula a média das notas das avaliações"""
     def calcular_media_avaliacoes(self):
+        """Calcula a média das notas das avaliações."""
         if not self._avaliacoes:
             return 0.0
 
