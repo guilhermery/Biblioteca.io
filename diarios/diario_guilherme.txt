@@ -1,0 +1,70 @@
+Entrada 1 ============================================
+
+Data e hora: 2026-12-05, 20:34
+Ferramenta e modelo: ChatGPT (GPT-6), conversa nova
+
+Prompt (literal): "Como funciona o raise ValueError em Python e em quais situações eu utilizo ele?"
+
+Resposta (resumo): Foi explicado que raise ValueError é utilizado para gerar uma exceção quando um valor recebido por uma função ou método é inválido, mesmo que seu tipo esteja correto. Também foi explicado que ele permite interromper a execução naquele ponto e informar o motivo do erro.
+
+O que entendi: Entendi que o ValueError serve para indicar que um valor não atende as condições esperadas pelo programa.
+
+O que mudei: Passei a entender melhor como usar exceções para impedir que valores inválidos sejam aceitos durante a execução.
+
+Como verifiquei: Analisei exemplos simples de situações em que um valor inválido gera um `ValueError`. Como quando o número de páginas é negativo.
+
+O que descartei: Não utilizei o para situações em que o valor recebido é válido.
+
+
+Entrada 2 ============================================
+
+Data e hora: 2026-12-05, 22:54
+Ferramenta e modelo: ChatGPT (GPT-6), conversa nova
+
+Prompt (literal): "Como funcionam os blocos try e except em Python e qual é a diferença entre os dois?"
+
+Resposta (resumo): Foi explicado que o try contém um trecho de código que pode gerar um erro, enquanto o except define o que deve acontecer caso uma exceção específica ocorra. Esse mecanismo permite tratar erros sem encerrar o programa inesperadamente.
+
+O que entendi: Entendi que o try tenta executar uma operação e o except captura determinados erros, permitindo apresentar uma mensagem ou realizar outra ação.
+
+O que mudei: Passei a entender melhor como tratar erros que podem acontecer durante a entrada de dados, como quando o usuário informa letras em vez de números.
+
+Como verifiquei: Observei exemplos simples de conversão de valores e comparei o comportamento com e sem o tratamento de exceções.
+
+O que descartei: Evitei utilizar except de forma geral quando pode só tratar um erro específico.
+
+
+Entrada 3 ============================================
+
+Data e hora: 2026-12-07, 18:43
+Ferramenta e modelo: ChatGPT (GPT-6), conversa nova
+
+Prompt (literal): "Como funciona o Prompt.ask() da biblioteca Rich? Ele serve só para receber textos ou também pode ser utilizado quando preciso receber números?"
+
+Resposta (resumo): O Prompt.ask() permite solicitar informações ao usuário pelo terminal e receber o valor digitado como texto. Quando é necessário trabalhar com números, pode-se converter o resultado utilizando funções como int() ou float().
+
+O que entendi: O Prompt facilita a entrada de dados, mas tem que converter os valores quando a operação precisa de um tipo numérico.
+
+O que mudei: Comecei a verificar a conversão dos valores recebidos antes de realizar operações ou comparações.
+
+Como verifiquei: Observei o comportamento da entrada de texto e a conversão para valores inteiros e decimais.
+
+O que descartei: Tratar todos os valores recebidos como números, porque algumas entradas são informações textuais.
+
+
+Entrada 4 ============================================
+
+Data e hora: 2026-12-08 16:39
+Ferramenta e modelo: ChatGPT (GPT-6), conversa atual
+
+Prompt (literal): "Para que serve o box da biblioteca Rich? Qual é a diferença entre utilizar box.ROUNDED e box.DOUBLE?"
+
+Resposta (resumo): O parâmetro box permite escolher o estilo das bordas de tabelas e painéis. O box.ROUNDED utiliza bordas arredondadas, enquanto o box.DOUBLE utiliza linhas duplas.
+
+O que entendi: Podemos personalizar a aparência dos elementos do terminal sem alterar o funcionamento do sistema.
+
+O que mudei: Considerei usar diferentes estilos de borda para separar o cabeçalho e as opções da interface.
+
+Como verifiquei: Comparei os estilos de borda disponíveis na biblioteca.
+
+O que descartei: Misturar muitos estilos diferentes, para manter uma aparência mais consistente.
