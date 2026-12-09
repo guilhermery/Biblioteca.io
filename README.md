@@ -1,4 +1,4 @@
-# livraria.io
+# biblioteca.io
 
 Aplicação de gerenciamento de leituras e biblioteca pessoal. É desenvolvida em Python utilizando conceitos de Programação Orientada a Objetos (POO).
 
