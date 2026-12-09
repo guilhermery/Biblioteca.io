@@ -1,42 +1,65 @@
+from dominio.biblioteca import Biblioteca
 from dominio.usuario import Usuario
-
 
 class Autenticacao:
 
-    # Etapa 1 - Inicialização dos atributos
     def __init__(self):
-        self.__usuarios = []
-        self.__usuario_logado = None
+        self._usuarios = []
+        self._usuario_logado = None
 
-    # Etapa 2 - Acessar os atributos
     @property
     def usuarios(self):
-        return self.__usuarios
+        return self._usuarios.copy()
 
     @property
     def usuario_logado(self):
-        return self.__usuario_logado
+        return self._usuario_logado
 
-    # Etapa 3 - Cadastrar usuário
     def cadastrar(self, nome, email, senha):
-        for usuario in self.__usuarios:
-            if usuario.email == email:
+        """Cadastra um novo usuário"""
+        if not all(isinstance(valor, str) and valor.strip() for valor in (nome, email, senha)):
+            raise ValueError("Preencha todos os campos corretamente")
+
+        for usuario in self._usuarios:
+            if usuario.email.lower() == email.strip().lower():
                 return None
 
-        novo = Usuario(len(self.__usuarios) + 1, nome, email, senha)
-        self.__usuarios.append(novo)
+        usuario = Usuario(len(self._usuarios) + 1, nome.strip(), email.strip(), senha.strip())
+        usuario.biblioteca = Biblioteca(usuario)
 
-        return novo
+        self._usuarios.append(usuario)
+        return usuario
 
-    # Etapa 4 - Fazer login
     def entrar(self, email, senha):
-        for usuario in self.__usuarios:
-            if usuario.email == email and usuario.verificar_senha(senha):
-                self.__usuario_logado = usuario
+        """Realiza o login"""
+        for usuario in self._usuarios:
+            if usuario.email.lower() == email.strip().lower() and usuario.verificar_senha(senha):
+                self._usuario_logado = usuario
                 return True
-
         return False
 
-    # Etapa 5 - Fazer logout
     def sair(self):
-        self.__usuario_logado = None
+        """Realiza o logout"""
+        self._usuario_logado = None
+
+    def calcular_ranking(self):
+        """Calcula o ranking entre os usuarios existentes"""
+        ranking = []
+
+        for usuario in self._usuarios:
+            concluidas = len(usuario.biblioteca.filtrar_por_status("Concluída"))
+
+            ranking.append({
+                "usuario": usuario.nome,
+                "leituras_concluidas": concluidas
+            })
+
+        return sorted(
+            ranking,
+            key=lambda item: item["leituras_concluidas"],
+            reverse=True
+        )
+
+    def carregar_usuarios(self, usuarios):
+        """Carrega a lista de usuarios armazenada no sistema"""
+        self._usuarios = usuarios

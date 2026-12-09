@@ -1,45 +1,63 @@
 class Usuario:
-
-    # Etapa 1 - Inicialização dos atributos
+    
     def __init__(self, id, nome, email, senha):
-        self.__id = id
-        self.__nome = nome
-        self.__email = email
-        self.__senha = senha
-        self.__favoritos = []
+        self._id = id
+        self._nome = nome
+        self._email = email
+        self._senha = senha
+        self._biblioteca = None
+        self._favoritos = []
 
-    # Etapa 2 - Acessar os atributos
+    @property
+    def biblioteca(self):
+        return self._biblioteca
+
+    @biblioteca.setter
+    def biblioteca(self, biblioteca):
+        self._biblioteca = biblioteca
+    
     @property
     def id(self):
-        return self.__id
+        return self._id
 
     @property
     def nome(self):
-        return self.__nome
+        return self._nome
 
     @nome.setter
     def nome(self, novo_nome):
-        if novo_nome != "":
-            self.__nome = novo_nome
+        if not isinstance(novo_nome, str) or not novo_nome.strip():
+            raise ValueError("Nome inválido")
+        self._nome = novo_nome.strip()
 
     @property
     def email(self):
-        return self.__email
+        return self._email
 
     @property
     def favoritos(self):
-        return self.__favoritos
+        return self._favoritos.copy()
 
-    # Etapa 3 - Verificar senha
     def verificar_senha(self, senha):
-        return self.__senha == senha
+        """Verifica a senha do usuário"""
+        return self._senha == senha
 
-    # Etapa 4 - Adicionar livro aos favoritos
     def favoritar(self, livro):
-        if livro not in self.__favoritos:
-            self.__favoritos.append(livro)
+        """Adiciona livro aos favoritos"""
+        if livro not in self._favoritos:
+            self._favoritos.append(livro)
 
-    # Etapa 5 - Remover livro dos favoritos
     def desfavoritar(self, livro):
-        if livro in self.__favoritos:
-            self.__favoritos.remove(livro)
+        """Remove livro dos favoritos"""
+        if livro in self._favoritos:
+            self._favoritos.remove(livro)
+
+    def exportar_dados(self):
+        """Exporta os dados do usuario e da biblioteca"""
+        return {
+            "id": self._id,
+            "nome": self._nome,
+            "email": self._email,
+            "senha": self._senha,
+            "biblioteca": self.biblioteca.exportar_dados()
+        }
