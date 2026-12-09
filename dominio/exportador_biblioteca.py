@@ -1,23 +1,17 @@
-
 from dominio.leitura import LeituraFisica, LeituraDigital
 
-
 class ExportadorBiblioteca:
-    """Responsável por converter os dados da biblioteca para JSON."""
-
+    """Converte os dados da biblioteca para JSON."""
     def exportar(self, biblioteca):
-        """Converte os dados da biblioteca em dicionários para JSON."""
+        """Converte livros, leituras e resenhas em dicionários."""
 
         dados = {
             "livros": [],
             "leituras": [],
-            "anotacoes": [],
             "resenhas": [],
-            "metas": [],
             "favoritos": []
         }
 
-        # Livros
         for livro in biblioteca._livros:
             dados["livros"].append({
                 "id": livro.id,
@@ -27,7 +21,6 @@ class ExportadorBiblioteca:
                 "total_paginas": livro.total_paginas
             })
 
-        # Leituras
         for leitura in biblioteca._leituras:
             registro = {
                 "livro_id": leitura.livro.id,
@@ -49,17 +42,6 @@ class ExportadorBiblioteca:
 
             dados["leituras"].append(registro)
 
-        # Anotações
-        for anotacao in biblioteca._anotacoes:
-            dados["anotacoes"].append({
-                "id": anotacao._id,
-                "livro_id": anotacao._livro.id,
-                "conteudo": anotacao._conteudo,
-                "pagina": anotacao._pagina,
-                "data_criacao": anotacao._data_criacao.isoformat()
-            })
-
-        # Resenhas
         for resenha in biblioteca._resenhas:
             dados["resenhas"].append({
                 "id": resenha._id,
@@ -70,15 +52,6 @@ class ExportadorBiblioteca:
                 "data_criacao": resenha._data_criacao.isoformat()
             })
 
-        # Metas
-        for meta in biblioteca._metas:
-            dados["metas"].append({
-                "quantidade_livros": meta._quantidade_livros,
-                "ano": meta._ano,
-                "livros_concluidos": meta._livros_concluidos
-            })
-
-        # Favoritos
         for livro in biblioteca.usuario.favoritos:
             dados["favoritos"].append(livro.id)
 
