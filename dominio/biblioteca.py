@@ -16,7 +16,7 @@ class Biblioteca:
     def usuario(self):
         return self._usuario
 
-    def adicionar_livro(self, livro: Livro):
+    def adicionar_livro(self, livro):
         """Adiciona um livro à biblioteca."""
         if not isinstance(livro, Livro):
             raise ValueError("Livro inválido")
@@ -26,7 +26,7 @@ class Biblioteca:
 
         self._livros.append(livro)
 
-    def remover_livro(self, livro: Livro):
+    def remover_livro(self, livro):
         """Remove um livro da biblioteca."""
         if livro not in self._livros:
             raise ValueError("Livro não encontrado na biblioteca")
@@ -37,7 +37,7 @@ class Biblioteca:
 
         self._livros.remove(livro)
 
-    def buscar_livro(self, termo: str):
+    def buscar_livro(self, termo):
         """Busca um livro pelo título."""
         if not isinstance(termo, str) or not termo.strip():
             raise ValueError("Termo de busca inválido")
@@ -55,7 +55,7 @@ class Biblioteca:
         """Retorna uma cópia da lista de livros."""
         return self._livros.copy()
 
-    def adicionar_leitura(self, leitura: Leitura):
+    def adicionar_leitura(self, leitura):
         """Adiciona uma leitura à biblioteca."""
         if not isinstance(leitura, Leitura):
             raise TypeError("O objeto precisa ser uma leitura válida.")
@@ -73,14 +73,14 @@ class Biblioteca:
         self._leituras.append(leitura)
         leitura.definir_biblioteca(self)
 
-    def remover_leitura(self, leitura: Leitura):
+    def remover_leitura(self, leitura):
         """Remove uma leitura da biblioteca."""
         if leitura not in self._leituras:
             raise ValueError("Leitura não encontrada na biblioteca")
 
         self._leituras.remove(leitura)
 
-    def filtrar_por_status(self, status: str):
+    def filtrar_por_status(self, status):
         """Retorna as leituras com o status informado."""
         if status not in ["Em andamento", "Concluída"]:
             raise ValueError("Status inválido")
