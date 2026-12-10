@@ -10,7 +10,7 @@ def cabecalho(titulo, usuario=None):
     """Exibe o cabeçalho do sistema com o título e o usuário."""
     subtitulo = f"Biblioteca pessoal de {usuario}" if usuario else "Sua biblioteca pessoal"
     console.print(Panel(
-        f"[bold white]LIVRARIA.IO[/bold white]\n[dim]{subtitulo}[/dim]",
+        f"[bold white]BIBLIOTECA.IO[/bold white]\n[dim]{subtitulo}[/dim]",
         title=f"[bold]{titulo}[/bold]",
         border_style="blue",
         box=box.DOUBLE,
