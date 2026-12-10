@@ -16,10 +16,7 @@ Aplicação de gerenciamento de leituras e biblioteca pessoal. É desenvolvida e
 - Cadastro e autenticação de usuários.
 - Organização da biblioteca pessoal.
 - Registro e acompanhamento do progresso de leitura.
-- Gerenciamento de metas de leitura.
 - Criação de anotações e diários de leitura.
-- Estatísticas sobre as leituras.
-- Avaliação de livros e ranking.
 
 ## Como executar
 
