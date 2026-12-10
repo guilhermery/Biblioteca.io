@@ -1,0 +1,115 @@
+from dominio.usuario import Usuario
+from dominio.livro import Livro
+from dominio.leitura import Leitura
+
+class Biblioteca:
+    """Gerencia os livros, leituras e resenhas de um usuário."""
+    def __init__(self, usuario: Usuario):
+        if not isinstance(usuario, Usuario):
+            raise ValueError("Usuário inválido")
+        self._usuario = usuario
+        self._livros = []
+        self._leituras = []
+        self._resenhas = []
+
+    @property
+    def usuario(self):
+        return self._usuario
+
+    def adicionar_livro(self, livro):
+        """Adiciona um livro à biblioteca."""
+        if not isinstance(livro, Livro):
+            raise ValueError("Livro inválido")
+
+        if livro in self._livros:
+            raise ValueError("Este livro já está na biblioteca")
+
+        self._livros.append(livro)
+
+    def remover_livro(self, livro):
+        """Remove um livro da biblioteca."""
+        if livro not in self._livros:
+            raise ValueError("Livro não encontrado na biblioteca")
+
+        for leitura in self._leituras:
+            if leitura.livro == livro:
+                raise ValueError("Não é possível remover um livro que possui leitura associada")
+
+        self._livros.remove(livro)
+
+    def buscar_livro(self, termo):
+        """Busca um livro pelo título."""
+        if not isinstance(termo, str) or not termo.strip():
+            raise ValueError("Termo de busca inválido")
+
+        termo = termo.strip().lower()
+
+        for livro in self._livros:
+            titulo = livro.titulo.strip().lower()
+            if termo == titulo:
+                return livro
+
+        return None
+
+    def listar_livros(self):
+        """Retorna uma cópia da lista de livros."""
+        return self._livros.copy()
+
+    def adicionar_leitura(self, leitura):
+        """Adiciona uma leitura à biblioteca."""
+        if not isinstance(leitura, Leitura):
+            raise TypeError("O objeto precisa ser uma leitura válida.")
+
+        if leitura in self._leituras:
+            raise ValueError("Essa leitura já está cadastrada.")
+
+        if leitura.livro not in self._livros:
+            raise ValueError("O livro não pertence à biblioteca.")
+
+        for leitura_existente in self._leituras:
+            if leitura_existente.livro == leitura.livro:
+                raise ValueError("Esse livro já possui uma leitura cadastrada.")
+
+        self._leituras.append(leitura)
+        leitura.definir_biblioteca(self)
+
+    def remover_leitura(self, leitura):
+        """Remove uma leitura da biblioteca."""
+        if leitura not in self._leituras:
+            raise ValueError("Leitura não encontrada na biblioteca")
+
+        self._leituras.remove(leitura)
+
+    def filtrar_por_status(self, status):
+        """Retorna as leituras com o status informado."""
+        if status not in ["Em andamento", "Concluída"]:
+            raise ValueError("Status inválido")
+
+        nova_lista = []
+
+        for leitura in self._leituras:
+            if leitura.status == status:
+                nova_lista.append(leitura)
+
+        return nova_lista
+
+    def adicionar_resenha(self, resenha):
+        """Adiciona uma resenha à biblioteca e à lista de avaliações do livro."""
+        self._resenhas.append(resenha)
+        resenha._livro.adicionar_avaliacao(resenha)
+
+    def remover_resenha(self, resenha):
+        """Remove uma resenha da biblioteca e das avaliações do livro."""
+        if resenha in self._resenhas:
+            self._resenhas.remove(resenha)
+            resenha._livro.remover_avaliacao(resenha)
+            return True
+
+        return False
+
+    def listar_resenhas(self, livro=None):
+        """Lista as resenhas, podendo filtrar por livro."""
+        if livro is None:
+            return self._resenhas.copy()
+
+        return [r for r in self._resenhas if r._livro == livro]

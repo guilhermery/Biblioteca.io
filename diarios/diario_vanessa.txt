@@ -1,0 +1,25 @@
+Diário do uso de IA
+Projeto final: Livraria.io
+Disciplina: Programação Orientada a Objetos
+
+Entrada 1: criar as pastas do projeto no VS Code
+Data e hora: 04/12/2026, [19:50]
+Ferramenta e modelo: Claude (Sonnet 5.5), claude.ai
+Objetivo: Criar as pastas e os arquivos do projeto no VS Code, como o professor pediu.
+Prompt (literal): "eu fiquei com auternticação e usuario, como posso fazer no vs code
+crio a pagina autenticação e usuario, como posso intercalar para que tudo se conecte"
+Resposta (resumo): O Claude explicou como criar a pasta dominio/ e os arquivos usuario.py, 
+autenticacao.py, demo.py e __init__.py. Um arquivo usa o outro com import.
+
+O que mudei: Criei a pasta dominio/ e os 4 arquivos. Escrevi o import de Usuario em autenticacao.py.
+
+
+Entrada 2: fazer um commit
+Data e hora: 04/12/2026, [20:18]
+Ferramenta e modelo: Claude (Sonnet 5.5), claude.ai
+Objetivo: Aprender a fazer um commit no VS Code.
+Prompt (literal): "como faz o commit"; depois enviei prints do terminal (erro do git clone), do painel de Controle de Código-Fonte e do GitHub; "como sai dessa parte de chamger"; e colei o resultado do git status.
+Resposta (resumo): O Claude explicou os passos: clicar no + (stage), escrever a mensagem, Commit e Sync Changes.
+
+O que mudei: Commit 9699516 na branch feature/autenticacao, enviado ao GitHub.
+Como verifiquei: O git status mostrou "working tree clean" e vi os 4 arquivos no GitHub.
