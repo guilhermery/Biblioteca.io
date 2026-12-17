@@ -14,7 +14,7 @@ from interface import (
 from dominio.autenticacao import Autenticacao
 from dominio.livro import Livro
 from dominio.leitura import LeituraFisica, LeituraDigital
-from dominio.resenha import Resenha
+from dominio.Resenha import Resenha
 from dados.arquivo_json import (
     carregar_dados,
     reconstruir_usuarios,

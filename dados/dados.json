@@ -1,0 +1,40 @@
+{
+    "usuarios": [
+        {
+            "id": 1,
+            "nome": "Vanessa",
+            "email": "vanessa@gmail.com",
+            "senha": "1234",
+            "biblioteca": {
+                "livros": [
+                    {
+                        "id": 1,
+                        "titulo": "1984",
+                        "autor": "Geore Owell",
+                        "genero": "Distopia",
+                        "total_paginas": 345
+                    },
+                    {
+                        "id": 2,
+                        "titulo": "Orgulho e Preconceito",
+                        "autor": "Jane Austen",
+                        "genero": "Romance",
+                        "total_paginas": 420
+                    }
+                ],
+                "leituras": [
+                    {
+                        "livro_id": 1,
+                        "status": "Em andamento",
+                        "data_inicio": "2026-12-16",
+                        "data_conclusao": null,
+                        "tipo": "fisica",
+                        "pagina_atual": 0
+                    }
+                ],
+                "resenhas": [],
+                "favoritos": []
+            }
+        }
+    ]
+}

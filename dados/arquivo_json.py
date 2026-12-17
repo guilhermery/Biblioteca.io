@@ -5,7 +5,7 @@ from dominio.biblioteca import Biblioteca
 from dominio.usuario import Usuario
 from dominio.livro import Livro
 from dominio.leitura import LeituraFisica, LeituraDigital
-from dominio.resenha import Resenha
+from dominio.Resenha import Resenha
 
 
 def reconstruir_usuarios(dados):
