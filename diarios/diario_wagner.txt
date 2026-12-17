@@ -1,1 +1,49 @@
-teste de altera��o no Git.
+Diário de uso de IA.
+Projeto final de Programação Orientada a Objetos
+Ferramenta e versão: Chat GPT-6
+
+=============================> 
+Entrada 1 - Entendendo o funcionamento de um Mixin
+Data/Hora - 04/12/2026 [16h41]
+Objetivo: entender o conceito do funcionamento de Mixins
+Prompt (literal): me explique de forma resumida de como um Mixin funiciona e por qual motivo seria 
+interessante usá-lo? NÃO me forneça o código, apenas me explique.
+
+resposta resumida: 
+Um Mixin é uma técnica utilizada na programação orientada a objetos para compartilhar
+funcionalidades entre diferentes classes. 
+Ele permite adicionar métodos e comportamentos a uma classe sem precisar utilizar herança tradicional. 
+Sua principal vantagem é evitar a repetição de código, permitindo que várias classes utilizem a 
+mesma funcionalidade. 
+Por exemplo, diferentes classes podem utilizar um mesmo Mixin para registrar informações, 
+validar dados ou gerar relatórios. Geralmente, um Mixin não é utilizado como uma classe
+independente, mas como um complemento para outras classes. 
+Ele também facilita a organização e a manutenção do projeto, pois permite separar 
+funcionalidades específicas das responsabilidades principais de cada classe. 
+Portanto, seu uso é interessante quando precisamos compartilhar comportamentos entre classes 
+diferentes, 
+mantendo o código mais reutilizável organizado e flexível.
+
+O que fiz: Criei a classe AvaliavelMixin, responsável por gerenciar as avaliações de livros que permite
+adicionar e remover resenhas, evita avaliações duplicadas e calcula a média das notas registradas. 
+Assim, essa funcionalidade pode ser reutilizada por diferentes classes usando tal método
+
+Entrada 2: Tratamento de erros 
+Data/Hora: 04/12/2026 [17h33]
+Prompt (literal) Me responda sem mostrar o código. 
+Qual seria a melhor maneira de evitar que o programa quebre 
+caso o usuário informe um valor incorreto?
+
+resposta resumida: O `try/except` e o `raise` são recursos utilizados para o tratamento de erros em Python.
+O `try` executa um trecho de código que pode apresentar erros, enquanto o 
+`except` captura esses erros e permite tratá-los sem encerrar o programa inesperadamente. 
+Já o `raise` permite lançar uma exceção manualmente quando uma condição inválida é identificada. 
+Por exemplo, pode ser utilizado para impedir que o usuário informe uma idade negativa. 
+Juntos, esses recursos ajudam a validar dados, 
+apresentar mensagens de erro e tornar o programa mais seguro e confiável.
+
+O que fiz: procurei no Youtube (Canal: Otávio Miranda) um vídeo explicando melhor 
+sobre as duas soluções, sendo ele:
+(Levantando exceções em Python (raise) - Aula 27) e cheguei na conclusão que é
+melhor usar o raise na classe Resenha pois é mais simples jogar uma mensagem de exceção para o 
+programa não quebrar do que usar o try/except.
